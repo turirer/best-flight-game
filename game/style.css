@@ -1,0 +1,179 @@
+/* Skyhaven Courier — page chrome: full-screen canvas, menu panels, touch sticks. */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1622;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #eef4fb;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.hidden { display: none !important; }
+
+/* Screen-reader status line: announced, never shown. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- menu screens ---- */
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 16, 28, 0.45);
+  z-index: 10;
+}
+
+.panel {
+  background: rgba(13, 26, 43, 0.92);
+  border: 1px solid rgba(140, 190, 240, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  padding: 26px 30px;
+  width: min(560px, 92vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.panel.small { width: min(420px, 92vw); }
+
+.panel h1 {
+  margin: 0 0 4px;
+  font-size: 34px;
+  letter-spacing: 3px;
+  color: #ffd97a;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: #ffd97a;
+}
+
+.tagline { margin: 0 0 16px; color: #b9d2ea; font-size: 14px; }
+.hint { margin: 14px 0 0; color: #7e97b3; font-size: 12px; }
+
+#mission-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.mission-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(38, 66, 102, 0.85);
+  border: 1px solid rgba(140, 190, 240, 0.3);
+  border-radius: 9px;
+  color: #eef4fb;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.mission-btn:hover:not(:disabled) { background: rgba(58, 95, 142, 0.9); }
+.mission-btn:disabled { opacity: 0.45; cursor: default; }
+.mission-btn .best { color: #ffd97a; font-size: 12px; white-space: nowrap; }
+.mission-btn .sub { display: block; color: #9db9d6; font-size: 12px; margin-top: 2px; }
+
+.row { display: flex; gap: 10px; }
+.col { display: flex; flex-direction: column; gap: 9px; }
+
+button {
+  padding: 10px 16px;
+  background: rgba(38, 66, 102, 0.9);
+  border: 1px solid rgba(140, 190, 240, 0.35);
+  border-radius: 9px;
+  color: #eef4fb;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover { background: rgba(58, 95, 142, 0.95); }
+button.primary { background: #c96a2c; border-color: #f0a35e; color: #fff7ec; font-weight: 600; }
+button.primary:hover { background: #e07c38; }
+button.wide { flex: 1; }
+
+#brief-objectives { text-align: left; margin: 0 0 16px; padding-left: 20px; color: #cfe2f4; }
+#brief-objectives li { margin: 4px 0; }
+
+#score-table, table.keys { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 14px; }
+#score-table td, table.keys td { padding: 5px 6px; border-bottom: 1px solid rgba(140, 190, 240, 0.18); }
+#score-table td:last-child { text-align: right; color: #ffd97a; font-weight: 600; }
+#score-table tr.total td { border-top: 2px solid rgba(255, 217, 122, 0.5); font-size: 17px; }
+table.keys td:first-child { text-align: left; color: #ffd97a; white-space: nowrap; width: 42%; }
+table.keys td:last-child { text-align: left; color: #cfe2f4; }
+
+/* ---- in-flight chrome ---- */
+
+#util-bar {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 6px;
+  z-index: 8;
+}
+
+#util-bar button {
+  padding: 6px 10px;
+  font-size: 13px;
+  background: rgba(13, 26, 43, 0.65);
+}
+
+#util-bar button.on { background: #c96a2c; border-color: #f0a35e; }
+
+.stick {
+  position: fixed;
+  bottom: 14px;
+  display: grid;
+  gap: 6px;
+  z-index: 8;
+  opacity: 0.82;
+}
+
+#stick-left { left: 14px; grid-template-columns: repeat(2, 56px); }
+#stick-right { right: 14px; grid-template-columns: repeat(1, 84px); }
+
+.stick button {
+  height: 48px;
+  font-size: 16px;
+  background: rgba(13, 26, 43, 0.6);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.stick button.held { background: #c96a2c; border-color: #f0a35e; }
+
+@media (max-width: 700px) {
+  .panel h1 { font-size: 26px; }
+  #stick-left { grid-template-columns: repeat(2, 48px); }
+  .stick button { height: 42px; }
+}
